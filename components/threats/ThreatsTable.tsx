@@ -18,13 +18,24 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Eye, Lock, Trash2, MoreVertical } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {MOCK_THREATS, Threat} from "@/lib/mockData";
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+    Pagination,
+    PaginationContent,
+    PaginationItem,
+    PaginationLink,
+    PaginationNext,
+    PaginationPrevious,
+} from '@/components/ui/pagination';
 import {ThreatDetailsModal} from "@/components/threats/ThreatDetailsModal";
+
+const ITEMS_PER_PAGE = 5;
 
 export function ThreatsTable() {
     const [selectedThreat, setSelectedThreat] = useState<Threat | null>(null);
     const [threats, setThreats] = useState<Threat[]>(MOCK_THREATS);
+    const [currentPage, setCurrentPage] = useState(1);
 
     const getSeverityColor = (severity: Threat['severity']) => {
         switch (severity) {
@@ -66,6 +77,15 @@ export function ThreatsTable() {
         setThreats(threats.filter((threat) => threat.id !== threatId));
     };
 
+    const totalPages = Math.ceil(threats.length / ITEMS_PER_PAGE);
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const endIndex = startIndex + ITEMS_PER_PAGE;
+    const paginatedThreats = threats.slice(startIndex, endIndex);
+
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page);
+    };
+
     return (
         <>
             <Card className="bg-card border-border">
@@ -95,7 +115,7 @@ export function ThreatsTable() {
                                         </TableCell>
                                     </TableRow>
                                 ) : (
-                                    threats.map((threat) => (
+                                    paginatedThreats.map((threat) => (
                                         <TableRow key={threat.id}>
                                             <TableCell className="font-mono text-sm font-medium">
                                                 {threat.id}
@@ -165,6 +185,50 @@ export function ThreatsTable() {
                             </TableBody>
                         </Table>
                     </div>
+                    {threats.length > 0 && (
+                        <div className="flex flex-col items-center justify-between gap-4 pt-6 border-t border-border sm:flex-row">
+                            <div className="text-sm text-muted-foreground">
+                                Showing {startIndex + 1} to {Math.min(endIndex, threats.length)} of{' '}
+                                {threats.length} threats
+                            </div>
+                            <Pagination>
+                                <PaginationContent>
+                                    <PaginationItem>
+                                        <PaginationPrevious
+                                            onClick={() => handlePageChange(currentPage - 1)}
+                                            className={
+                                                currentPage === 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'
+                                            }
+                                        />
+                                    </PaginationItem>
+
+                                    {Array.from({ length: totalPages }).map((_, index) => {
+                                        const page = index + 1;
+                                        return (
+                                            <PaginationItem key={page}>
+                                                <PaginationLink
+                                                    onClick={() => handlePageChange(page)}
+                                                    isActive={currentPage === page}
+                                                    className="cursor-pointer"
+                                                >
+                                                    {page}
+                                                </PaginationLink>
+                                            </PaginationItem>
+                                        );
+                                    })}
+
+                                    <PaginationItem>
+                                        <PaginationNext
+                                            onClick={() => handlePageChange(currentPage + 1)}
+                                            className={
+                                                currentPage === totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'
+                                            }
+                                        />
+                                    </PaginationItem>
+                                </PaginationContent>
+                            </Pagination>
+                        </div>
+                    )}
                 </CardContent>
             </Card>
 
