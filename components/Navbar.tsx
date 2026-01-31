@@ -29,7 +29,7 @@ const currentUser = {
 };
 
 // Mock notifications
-const notifications = [
+const initialNotifications = [
     {
         id: 1,
         title: 'Critical Alert',
@@ -54,9 +54,20 @@ const notifications = [
 ];
 
 export default function Navbar() {
-    const [unreadCount, setUnreadCount] = useState(
-        notifications.filter((n) => !n.read).length
-    );
+    const [notifications, setNotifications] = useState(initialNotifications);
+
+    const unreadNotifications = notifications.filter((n) => !n.read);
+    const unreadCount = unreadNotifications.length;
+
+    const handleNotificationClick = (notificationId: number) => {
+        setNotifications((prev) =>
+            prev.map((notification) =>
+                notification.id === notificationId
+                    ? { ...notification, read: true }
+                    : notification
+            )
+        );
+    };
 
     return (
         <nav className="h-16 bg-card border-b border-border flex items-center justify-between px-6">
@@ -82,10 +93,11 @@ export default function Navbar() {
                             </h3>
                         </div>
                         <div className="max-h-96 overflow-y-auto">
-                            {notifications.length > 0 ? (
-                                notifications.map((notification) => (
+                            {unreadNotifications.length > 0 ? (
+                                unreadNotifications.map((notification) => (
                                     <div
                                         key={notification.id}
+                                        onClick={() => handleNotificationClick(notification.id)}
                                         className={cn(
                                             'p-4 border-b border-border last:border-0 cursor-pointer hover:bg-muted transition-colors',
                                             !notification.read && 'bg-accent/5'
@@ -127,8 +139,8 @@ export default function Navbar() {
                                 <AvatarFallback>{currentUser.initials}</AvatarFallback>
                             </Avatar>
                             <span className="hidden md:inline text-sm font-medium">
-                {currentUser.name}
-              </span>
+                                {currentUser.name}
+                            </span>
                         </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-56">

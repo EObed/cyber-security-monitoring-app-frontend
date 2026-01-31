@@ -26,11 +26,6 @@ const menuItems = [
         href: '/threats',
     },
     {
-        label: 'Detection',
-        icon: Shield,
-        href: '/detection',
-    },
-    {
         label: 'Analytics',
         icon: BarChart3,
         href: '/analytics',
