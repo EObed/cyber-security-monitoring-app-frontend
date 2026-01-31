@@ -38,7 +38,6 @@ export default function LoginPage() {
       );
 
       if (isValidCredentials) {
-        console.log('Login successful:', {email});
         setEmail('');
         setPassword('');
         router.push('/dashboard');

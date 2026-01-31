@@ -48,7 +48,7 @@ export function ThreatStatistics() {
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {stats.map((stat, index) => (
-                <Card key={index} className="border-primary/20 hover:border-primary/40 transition-colors">
+                <Card key={index} className="border-primary/20 hover:border-primary/40  transition-colors">
                     <CardHeader className="pb-3">
                         <div className="flex items-start justify-between">
                             <div className="space-y-2 flex-1">

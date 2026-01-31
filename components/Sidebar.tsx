@@ -35,11 +35,6 @@ const menuItems = [
         icon: BarChart3,
         href: '/analytics',
     },
-    {
-        label: 'Settings',
-        icon: Settings,
-        href: '/settings',
-    },
 ];
 
 export default function Sidebar() {
@@ -50,8 +45,8 @@ export default function Sidebar() {
             {/* Logo Section */}
             <div className="p-6 border-b border-sidebar-border">
                 <Link href="/dashboard" className="flex items-center gap-2">
-                    <div className="w-10 h-10 rounded-lg bg-sidebar-primary flex items-center justify-center">
-                        <Shield className="w-6 h-6 text-sidebar-primary-foreground" />
+                    <div className="w-10 h-10 rounded-lg bg-white border flex items-center justify-center">
+                        <Shield className="w-6 h-6 text-accent" />
                     </div>
                     <span className="font-bold text-lg">ThreatWatch</span>
                 </Link>
